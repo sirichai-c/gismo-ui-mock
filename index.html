@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หน้าจำลอง UI · SmartPole Slice 1</title>
+<link rel="stylesheet" href="assets/shadcn.css">
+<script>if(localStorage.getItem("mock-theme")==="dark")document.documentElement.classList.add("dark")</script>
+</head>
+<body>
+<main class="main" style="max-width:1100px;margin:0 auto">
+  <div class="page-header">
+    <div>
+      <p class="muted small">หน้าจำลอง · HTML + CSS + JavaScript · ข้อมูลปลอม</p>
+      <h1 class="h1" style="margin-top:4px">ปรับหน้าตา SmartPole Slice 1 ด้วยสไตล์ shadcn/ui</h1>
+      <p class="muted" style="margin-top:6px;max-width:720px">ทุกหน้ามีปุ่ม <b>เดิม / ใหม่</b> มุมขวาบน "เดิม" วางส่วนต่างๆ ตามตำแหน่งในเว็บจริง (main <span class="mono">6e732322</span>) ส่วน "ใหม่" คือ layout ที่เสนอ กด <b>เหตุผลการปรับ</b> เพื่อดูว่าเพิ่ม ลด หรือย้ายอะไร เพราะอะไร</p>
+    </div>
+    <div class="actions"><a class="btn btn-sm" href="pages/login.html">เริ่มจากหน้าเข้าสู่ระบบ</a><button type="button" class="btn btn-outline btn-sm" id="theme">สลับธีม</button></div>
+  </div>
+
+  <div class="grid g-3" id="cards"></div>
+
+  <section class="card" style="margin-top:24px">
+    <div class="card-header"><div><h2 class="card-title">ฟีเจอร์ 11 task ของ Slice 1 อยู่ตรงไหน</h2><p class="card-description">ตาม slice1_task · ในแต่ละหน้า กด "เหตุผลการปรับ" เพื่อดูรายละเอียดของ task ในหน้านั้น</p></div></div>
+    <div class="card-content"><div class="table-wrap"><table class="table reason-table"><thead><tr><th>Task</th><th>งาน</th><th>สิ่งที่ต้องเห็น</th><th>หน้า</th></tr></thead><tbody>
+      <tr><td><span class="badge badge-outline">0</span></td><td>อ่านค่าสดกลาง (T-S2-06)</td><td>ค่า W · A · V · PF · kWh วันนี้</td><td>Dashboard, แผนที่ (popup/แผงโคม), อุปกรณ์ (คอลัมน์)</td></tr>
+      <tr><td><span class="badge badge-outline">1–3</span></td><td>คำสั่ง device-layer + ack + หมดเวลา (T-S3-01)</td><td>Badge: รับคำสั่ง → ส่งถึงโคม → โคมยืนยัน · หมดเวลา · ส่งไม่สำเร็จ · ปฏิเสธ</td><td>สั่งงานระยะไกล, โซน (ประวัติคำสั่ง), popup หมุด</td></tr>
+      <tr><td><span class="badge badge-outline">4</span></td><td>หรี่ตามรุ่น + หรี่กลุ่ม (CR-08 E)</td><td>slider + ขั้นต่ำรุ่น · ข้ามดวงต่ำกว่าขั้นต่ำ · รายดวงถูกปฏิเสธ</td><td>โซน (หรี่ทั้งโซน), สั่งงานระยะไกล, popup หมุด</td></tr>
+      <tr><td><span class="badge badge-outline">5</span></td><td>ตารางเวลาออกคำสั่ง (T-S3-03)</td><td>ฟอร์มเวลา + ผลการส่งแต่ละรอบ</td><td>โซน → แท็บตารางเวลา</td></tr>
+      <tr><td><span class="badge badge-outline">6</span></td><td>พลังงานนิยามเดียว + export (T-S6-02)</td><td>ป้ายข้อมูลไม่ครบ · ส่งออก PDF/XLSX/CSV</td><td>รายงาน, งบพลังงาน</td></tr>
+      <tr><td><span class="badge badge-outline">7</span></td><td>ผู้ให้บริการแผนที่จุดเดียว (B1)</td><td>Alert เมื่อ key ผิด ไม่สลับแผนที่</td><td>แผนที่ → สวิตช์จำลอง key ผิด</td></tr>
+      <tr><td><span class="badge badge-outline">8</span></td><td>สั่งงานจากหมุด (B2)</td><td>popup: ค่าสด + kWh วันนี้ + ปุ่ม + สถานะ · Viewer/ตู้ไม่มีปุ่ม</td><td>Dashboard, แผนที่</td></tr>
+      <tr><td><span class="badge badge-outline">9</span></td><td>log การใช้งาน (CR-08 A)</td><td>ตัวกรองแหล่ง · CSV ตามขอบเขต · ห้ามลบบันทึกเข้า/ออกระบบ</td><td>บันทึกการใช้งาน</td></tr>
+      <tr><td><span class="badge badge-outline">10</span></td><td>ข้อมูลย้อนหลัง 13 เดือน</td><td>ช่วง 13 เดือน / ข้ามปี</td><td>รายงาน, งบพลังงาน, บันทึกการใช้งาน</td></tr>
+      <tr><td><span class="badge badge-outline">11</span></td><td>บทบาทเดโม + มือถือ</td><td>ตัวเลือกบทบาท Admin/Operator/Viewer · 360px · ปุ่ม ≥ 44px</td><td>ทุกหน้า (แถบบน)</td></tr>
+    </tbody></table></div>
+    <p class="muted small" style="margin-top:12px">Task 0–11 ที่ไม่มีหน้าจอของตัวเอง (เช่นที่เก็บคำสั่งในฐานข้อมูล, seed ข้อมูลย้อนหลัง) แสดงผ่านผลลัพธ์ในหน้าข้างต้น · หน้าจำลองไม่ได้ส่งคำสั่งหรือดึงข้อมูลจริง</p></div>
+  </section>
+
+  <section class="card" style="margin-top:24px">
+    <div class="card-header"><div><h2 class="card-title">หลักการที่ใช้ทุกหน้า</h2><p class="card-description">เป้าหมาย: เจ้าหน้าที่เทศบาลทำงานประจำวันได้เร็ว และกรรมการเข้าใจหน้าจอตั้งแต่ครั้งแรกที่เห็น</p></div></div>
+    <div class="card-content">
+      <div class="table-wrap"><table class="table reason-table"><thead><tr><th>หลักการ</th><th>รายละเอียด</th></tr></thead><tbody>
+        <tr><td>หัวหน้าแบบเดียวกัน</td><td>Breadcrumb อยู่บนแถบบน ชื่อหน้าเป็นภาษาไทย ปุ่มหลักไม่เกิน 1 ปุ่ม ปุ่มที่ใช้นานๆ ครั้งยุบเข้า Dropdown "เพิ่มเติม" ตัดปุ่มลิงก์ที่ซ้ำกับ sidebar</td></tr>
+        <tr><td>ตัวกรองแถบเดียว</td><td>เดิมหลายหน้ามีฟอร์มตัวกรอง 7–13 ช่องพร้อมปุ่ม Apply เปลี่ยนเป็นช่องค้นหา + Select 2–3 ตัว + Toggle Group สถานะ ช่องที่ใช้น้อยเก็บใน "ตัวกรองอื่น"</td></tr>
+        <tr><td>ตาราง shadcn Data Table</td><td>หัวคอลัมน์เรียงได้ Badge สถานะ เมนู ⋯ ท้ายแถว และแบ่งหน้า คอลัมน์เทคนิค (IMEI, Node, SIM, พิกัด) ซ่อนไว้ เปิดได้เมื่อต้องใช้</td></tr>
+        <tr><td>ขาวดำแต่แยกสถานะได้</td><td>ไม่ใช้สีบอกสถานะ ใช้รูปแบบแทน: ทึบ = เปิด/สำคัญ, ขอบ = ปกติ, เส้นประ = ออฟไลน์/รอ ใช้ได้กับคนตาบอดสี งานพิมพ์ และจอโปรเจกเตอร์ตอนเดโม</td></tr>
+        <tr><td>เฉพาะ 11 ฟีเจอร์</td><td>Sidebar มีแค่เมนู Slice 1 กล่องแจ้งเตือน Work Order Services และ Notifications ซ่อนไว้ ไม่ให้เห็นกล่องว่างตอนเดโม</td></tr>
+        <tr><td>ยืนยันก่อนสั่งงาน</td><td>คำสั่งเปิด/ปิด/หรี่ และการลบใช้ Alert Dialog พร้อมสรุปว่ากระทบกี่ดวง</td></tr>
+        <tr><td>จอเล็ก</td><td>ต่ำกว่า 860px sidebar เปลี่ยนเป็น Sheet ที่เปิดจากปุ่มเมนู การ์ดเรียงเป็นคอลัมน์เดียว ตารางเลื่อนแนวนอน ใช้ได้ถึงจอกว้าง 360px</td></tr>
+      </tbody></table></div>
+      <p class="muted small" style="margin-top:12px">หมายเหตุ: shadcn/ui เป็น component ของ React + Tailwind หน้าจำลองนี้เขียนหน้าตาและพฤติกรรมเลียนแบบด้วย CSS/JS ธรรมดา ให้ตรงกับ tech stack เดิมของระบบ (Django template + JS ไม่มี build) แผนที่และกราฟเป็นภาพจำลอง ไม่โหลดอะไรจากอินเทอร์เน็ต</p>
+    </div>
+  </section>
+</main>
+<script src="assets/mock-data.js"></script>
+<script>
+(function () {
+  var pages = [
+    ["dashboard", "Dashboard", "9 ส่วน → 4 แถว: สถิติ, แผนที่ + ต้องดูแล, กราฟ, ตารางโซน"],
+    ["map", "แผนที่", "แผนที่เต็มจอ ตัวกรองแถบเดียว แผงโคมที่เลือกสั่งงานได้"],
+    ["devices", "อุปกรณ์", "ตารางเหลือคอลัมน์ที่ใช้ตัดสินใจ ค้นหาช่องเดียว"],
+    ["remote", "สั่งงานระยะไกล", "3 ขั้น: เลือกเป้าหมาย → คำสั่ง → ยืนยัน"],
+    ["zones-control", "โซนและการควบคุม", "รายการโซนซ้าย งานของโซนเป็น Tabs รวมตารางเวลา"],
+    ["lots", "Lot", "ติดตั้งครบหรือยัง และบริการหมดเมื่อไร"],
+    ["energy-budgets", "งบพลังงาน", "ดูสถานะก่อน แก้แผนใน Sheet แยก"],
+    ["reports", "รายงาน", "เลือกรายงาน → ดูตัวอย่าง → ส่งออก"],
+    ["audit-logs", "บันทึกการใช้งาน", "13 ตัวกรอง → 4 ย้ายปุ่มลบไปที่ปลอดภัย"],
+    ["user-management", "ผู้ใช้งาน", "เชิญเป็นปุ่มหลัก รวมสถานะคำเชิญ"],
+    ["settings", "ตั้งค่า", "แยกหมวด บันทึกทีละการ์ด"]
+  ];
+  document.getElementById("cards").innerHTML = pages.map(function (p, i) {
+    return '<a class="card page-card" href="pages/' + p[0] + '.html"><div class="card-content"><div class="muted small">' + String(i + 1).padStart(2, "0") + '</div><div class="h3" style="margin:4px 0">' + p[1] + '</div><p class="muted small">' + p[2] + "</p></div></a>";
+  }).join("");
+  document.getElementById("theme").onclick = function () {
+    var d = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("mock-theme", d ? "dark" : "light");
+  };
+})();
+</script>
+</body>
+</html>

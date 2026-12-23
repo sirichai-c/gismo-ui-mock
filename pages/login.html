@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ · SmartPole (หน้าจำลอง)</title>
+<link rel="stylesheet" href="../assets/shadcn.css">
+<script>if(localStorage.getItem("mock-theme")==="dark")document.documentElement.classList.add("dark")</script>
+</head>
+<body>
+<main class="login-wrap">
+  <div class="card login-card">
+    <div class="card-content stack" style="gap:20px;padding:28px 24px">
+      <div class="row" style="gap:12px;flex-wrap:nowrap">
+        <div class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+        <div><h1 class="h3">เข้าสู่ระบบ SmartPole</h1><p class="muted small">เทศบาลตัวอย่าง · ต้องเข้าสู่ระบบก่อนใช้งาน</p></div>
+      </div>
+      <div class="alert" id="login-msg" role="status" hidden></div>
+      <form class="stack" id="login-form" novalidate style="gap:14px">
+        <div><label class="label" for="email">อีเมล</label><input class="input" id="email" type="email" autocomplete="username" placeholder="name@example.test" required></div>
+        <div><label class="label" for="password">รหัสผ่าน</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button>
+      </form>
+      <p class="muted small">หน้าจำลอง: กรอกอีเมลและรหัสผ่านอะไรก็ได้ ถ้าใส่รหัสผ่าน <span class="mono">wrong</span> จะเห็นกรณีเข้าไม่สำเร็จ · ทุกครั้งที่เข้าหรือออกจะมีบันทึกในหน้า "บันทึกการใช้งาน"</p>
+      <p class="small"><a href="../index.html">← กลับหน้ารวมหน้าจำลอง</a></p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search), msg = document.getElementById("login-msg");
+  var next = q.get("next") || "";
+  if (!/^[a-z-]+$/.test(next)) next = "dashboard"; /* only page keys, no open redirect */
+  function show(title, desc) {
+    msg.innerHTML = '<div class="alert-title"></div><div class="alert-desc"></div>';
+    msg.children[0].textContent = title; msg.children[1].textContent = desc || ""; msg.hidden = false;
+  }
+  if (q.get("logout")) { localStorage.removeItem("mock-auth"); show("ออกจากระบบแล้ว", "เข้าสู่ระบบอีกครั้งเพื่อใช้งานต่อ"); }
+  else if (localStorage.getItem("mock-auth") === "1") { location.replace(next + ".html"); }
+  else if (q.get("next")) { show("ต้องเข้าสู่ระบบก่อน", "เข้าสู่ระบบแล้วระบบจะพาไปหน้าที่เปิดไว้"); }
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = document.getElementById("email"), pw = document.getElementById("password");
+    if (!em.value.trim() || !pw.value) { show("กรอกอีเมลและรหัสผ่าน", ""); (em.value.trim() ? pw : em).focus(); return; }
+    if (pw.value === "wrong") { show("อีเมลหรือรหัสผ่านไม่ถูกต้อง", "ระบบบันทึกการเข้าไม่สำเร็จไว้ในบันทึกการใช้งาน"); pw.value = ""; pw.focus(); return; }
+    localStorage.setItem("mock-auth", "1");
+    location.replace(next + ".html");
+  });
+})();
+</script>
+</body>
+</html>
